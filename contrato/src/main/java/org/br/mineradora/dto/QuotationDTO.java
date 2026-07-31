@@ -16,6 +16,6 @@ public class QuotationDTO {
 
     private Date date;
 
-    private BigDecimal currencyPrince;
+    private BigDecimal currencyPrice;
 
 }

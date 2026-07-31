@@ -19,12 +19,15 @@ public class QuotationEntity {
 
     private Date date;
 
-    @Column(name = "currency_price")
-    private BigDecimal currencyPrince;
+    @Column(name = "currency_price", precision = 12, scale = 4 )
+    private BigDecimal currencyPrice;
 
     @Column(name = "pct_change")
     private String pctChange;
 
     private String pair;
+
+    @Column(name = "competive_prive")
+    private BigDecimal competivePrice;
 
 }

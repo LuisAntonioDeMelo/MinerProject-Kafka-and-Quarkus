@@ -3,7 +3,6 @@ import io.quarkus.scheduler.Scheduled;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import org.br.mineradora.repository.QuotationRepository;
 import org.br.mineradora.service.QuotationService;
 
 @ApplicationScoped

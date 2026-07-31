@@ -16,5 +16,4 @@ public interface CurrencyPriceClient {
     @Path("/{pair}")
     CurrencyPriceDTO getPriceByPair(@PathParam("pair") String pair);
 
-
 }

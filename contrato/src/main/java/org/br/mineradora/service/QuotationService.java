@@ -1,6 +1,5 @@
 package org.br.mineradora.service;
 
-import io.quarkus.runtime.QuarkusBindException;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.br.mineradora.client.CurrencyPriceClient;
@@ -13,10 +12,8 @@ import org.eclipse.microprofile.rest.client.inject.RestClient;
 import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
-import java.net.BindException;
 import java.util.Date;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 @ApplicationScoped
 public class QuotationService {
@@ -44,7 +41,7 @@ public class QuotationService {
         if(updateCurrentInfoPrince(currencyPriceInfo)){
             kafkaEvents.sendNewKafkaEvent(QuotationDTO
                     .builder()
-                    .currencyPrince(new BigDecimal(currencyPriceInfo.getUSDBRL().getBid()))
+                    .currencyPrice(new BigDecimal(currencyPriceInfo.getUSDBRL().getBid()))
                     .date(new Date())
                     .build()
             );
@@ -57,7 +54,7 @@ public class QuotationService {
     }
 
     private boolean updateCurrentInfoPrince(CurrencyPriceDTO currencyPriceInfo) {
-        BigDecimal currentPrince = new BigDecimal(currencyPriceInfo.getUSDBRL().getBid());
+        BigDecimal currentPrice = new BigDecimal(currencyPriceInfo.getUSDBRL().getBid());
         boolean updatePrice = false;
 
         List<QuotationEntity> quotationList = quotationRepository.findAll().list();
@@ -68,7 +65,7 @@ public class QuotationService {
         }
         else {
             QuotationEntity lastDollarPrice = quotationList.get(quotationList.size() -1);
-            if(currentPrince.floatValue() > lastDollarPrice.getCurrencyPrince().floatValue()) {
+            if(currentPrice.floatValue() != lastDollarPrice.getCurrencyPrice().floatValue()) {
                 updatePrice = true;
                 saveQuotation(currencyPriceInfo);
             }
@@ -80,7 +77,7 @@ public class QuotationService {
     private void saveQuotation(CurrencyPriceDTO currencyInfo){
         QuotationEntity quotation = new QuotationEntity();
         quotation.setDate(new Date());
-        quotation.setCurrencyPrince(new BigDecimal(currencyInfo.getUSDBRL().getBid()));
+        quotation.setCurrencyPrice(new BigDecimal(currencyInfo.getUSDBRL().getBid()));
         quotation.setPctChange(currencyInfo.getUSDBRL().getPctChange());
         quotation.setPair("USD-BRL");
 
