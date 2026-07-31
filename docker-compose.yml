@@ -1,0 +1,50 @@
+services:
+  # postgres:
+  #   image: postgres:16
+  #   container_name: keycloak_postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: keycloak
+  #     POSTGRES_USER: keycloak_user
+  #     POSTGRES_PASSWORD: keycloak_password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - keycloak_network
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak_server
+    restart: unless-stopped
+    command: start-dev
+    environment:
+      # Database configuration
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://vibrant_hoover:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: 1234
+      # Admin bootstrap credentials
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Hostname configuration for local testing
+      KC_HOSTNAME: localhost
+    ports:
+      - "8090:8080"
+    networks:
+      - keycloak-network
+
+networks:
+  keycloak-network:
+    external: true
+
+#     depends_on:
+#       - postgres
+#     networks:
+#       - keycloak_network
+
+# volumes:
+#   postgres_data:
+
+# networks:
+#   keycloak_network:
+
