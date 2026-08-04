@@ -1,4 +1,4 @@
-# Quarkus Kafka Microservices Workspace
+# projecto mineracao -Quarkus & Kafka 
 
 IT`S NOT A AI PROJECT >O< D (não é um projeto feito por AI)
 
