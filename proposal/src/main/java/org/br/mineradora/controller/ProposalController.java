@@ -28,6 +28,7 @@ public class ProposalController {
 
 
     @POST
+    @RolesAllowed({"manager"})
     public Response createProposal(ProposalDetailsDTO proposalDetailsDTO){
         LOG.info("-- Received request to add proposal details -- ");
 
@@ -42,6 +43,7 @@ public class ProposalController {
 
     @DELETE
     @Path("/{id}")
+    @RolesAllowed({"user","manager"})
     public Response deleteProposal(@PathParam("id") Long id){
         try {
             proposalService.removeProposal(id);

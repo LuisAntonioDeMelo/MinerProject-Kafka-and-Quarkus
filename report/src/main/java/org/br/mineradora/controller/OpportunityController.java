@@ -1,5 +1,6 @@
 package org.br.mineradora.controller;
 
+import io.quarkus.security.Authenticated;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
@@ -9,15 +10,17 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.br.mineradora.dto.OpportunityDTO;
 import org.br.mineradora.service.OpportunityService;
+import org.eclipse.microprofile.jwt.JsonWebToken;
+
 
 import java.util.List;
 
 @Path("/api/opportunity")
-//@Authenticated
+@Authenticated
 public class OpportunityController {
 
-//    @Inject
-//    JsonWebToken token;
+    @Inject
+    JsonWebToken token;
 
     @Inject
     OpportunityService opportunityService;
